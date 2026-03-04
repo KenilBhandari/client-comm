@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import ProductCard from "../components/ProductCard";
+import ProductCard from "../components/UI/ProductCard";
 import type { Product } from "../types";
+import useAppContext from "../context/AppContext";
 
-const LIMIT = 12;
+const PRODUCT_LIMIT = import.meta.env.VITE_PRODUCT_LIMIT;
 
 async function loadPage(pageNumber: number): Promise<Product[]> {
-  const skip = pageNumber * LIMIT;
+  const skip = pageNumber * PRODUCT_LIMIT;
   const res = await fetch(
-    `https://dummyjson.com/products?limit=${LIMIT}&skip=${skip}`,
+    `https://dummyjson.com/products?limit=${PRODUCT_LIMIT}&skip=${skip}`,
   );
 
   if (!res.ok) throw new Error("Failed to fetch products.");
@@ -16,7 +17,8 @@ async function loadPage(pageNumber: number): Promise<Product[]> {
 }
 
 const Products = () => {
-  const [allProducts, setAllProducts] = useState<Product[]>([]);
+  
+  const { allProducts, setAllProducts} = useAppContext();
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const [query, setQuery] = useState("");
@@ -41,7 +43,9 @@ const Products = () => {
   };
 
   useEffect(() => {
-    fetchNextPage(0);
+    if (allProducts.length === 0) {
+      fetchNextPage(0);
+    }
   }, []);
 
   useEffect(() => {
@@ -96,7 +100,7 @@ const Products = () => {
         </div>
       )}
 
-      <div className="grid gap-4 md:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 md:gap-6 grid-cols-2 sm:grid-cols-2 lg:grid-cols-3">
         {displayed.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}
@@ -106,7 +110,7 @@ const Products = () => {
               key={`skeleton-${index}`}
               className="flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
             >
-              <div className="aspect-[4/3] bg-slate-100 animate-pulse" />
+              <div className="aspect-4/3 bg-slate-100 animate-pulse" />
               <div className="flex flex-1 flex-col gap-3 p-4">
                 <div className="space-y-2">
                   <div className="h-3 w-24 rounded-full bg-slate-100 animate-pulse" />

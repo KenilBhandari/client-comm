@@ -1,8 +1,8 @@
 import { ShoppingCart, Star } from "lucide-react";
 import { useState } from "react";
-import type { Product } from "../types";
-import useCart from "../hooks/useCart";
-import ProductModal from "./UI/ProductModal";
+import type { Product } from "../../types";
+import useCart from "../../hooks/useCart";
+import ProductModal from "./ProductModal";
 
 const ProductCard = ({ product }: { product: Product }) => {
   const { addToCart } = useCart();

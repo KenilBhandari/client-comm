@@ -1,6 +1,13 @@
 import { useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
-import { LayoutDashboard, ShoppingBag, ShoppingCart, User, LogOut, Clock } from "lucide-react";
+import {
+  LayoutDashboard,
+  ShoppingBag,
+  ShoppingCart,
+  User,
+  LogOut,
+  Clock,
+} from "lucide-react";
 import useAuth from "../hooks/useAuth";
 import { Logo } from "../components/UI/Logo";
 
@@ -8,16 +15,21 @@ const formatTime = (ms: number) => {
   const totalSeconds = Math.ceil(ms / 1000);
   const minutes = Math.floor(totalSeconds / 60);
   const seconds = totalSeconds % 60;
-  return `${minutes}:${seconds.toString().padStart(2, '0')}`;
+  return `${minutes}:${seconds.toString().padStart(2, "0")}`;
 };
 
 const AppShell = () => {
-  const { session, remainingMs, logout }:any = useAuth();
+  const { session, remainingMs, logout }: any = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
 
   const navTabs = [
-    { id: "dashboard", label: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
+    {
+      id: "dashboard",
+      label: "Dashboard",
+      path: "/dashboard",
+      icon: LayoutDashboard,
+    },
     { id: "products", label: "Products", path: "/products", icon: ShoppingBag },
     { id: "cart", label: "Cart", path: "/cart", icon: ShoppingCart },
     { id: "profile", label: "Profile", path: "/profile", icon: User },
@@ -25,13 +37,11 @@ const AppShell = () => {
 
   return (
     <div className="min-h-screen bg-slate-50/50">
-      {/* ================= STICKY TOP NAV ================= */}
+      {/* NAV */}
       <header className="sticky top-0 z-50 w-full bg-white border-b border-slate-200 shadow-[0_1px_2px_0_rgba(0,0,0,0.05)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-14 md:h-16">
-            {/* Left Section: Brand + Navigation */}
             <div className="flex items-center gap-10 h-full">
-              {/* Brand */}
               <Link
                 to="/dashboard"
                 className="flex items-center gap-2.5 shrink-0 group"
@@ -44,7 +54,6 @@ const AppShell = () => {
                 </h1>
               </Link>
 
-              {/* Desktop Tabs: Integrated into the bar */}
               <nav className="hidden md:flex items-center h-full">
                 {navTabs.map((tab) => {
                   const isActive = location.pathname === tab.path;
@@ -69,9 +78,8 @@ const AppShell = () => {
               </nav>
             </div>
 
-            {/* Right Section: Session Timer + Profile */}
+            {/* Right Section */}
             <div className="flex items-center gap-4">
-              {/* Session Timer: Monospace Pill */}
               <div
                 className={`hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full border font-mono text-xs font-bold transition-all ${
                   remainingMs < 60000
@@ -157,7 +165,7 @@ const AppShell = () => {
           </div>
         </div>
 
-        {/* Mobile Navigation Dock (Only shows on mobile) */}
+        {/* Mobile Navigation Dock */}
         <div className="md:hidden border-t border-slate-100 flex justify-around items-center h-14 bg-white px-2">
           {navTabs.map((tab) => {
             const isActive = location.pathname === tab.path;
@@ -179,7 +187,6 @@ const AppShell = () => {
         </div>
       </header>
 
-      {/* ================= MAIN CONTENT ================= */}
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <Outlet />
       </main>

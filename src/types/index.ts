@@ -12,14 +12,19 @@ export type Session = {
 
 export type Product = {
   id: number;
+  name: string;
+  subtitle: string;
+  price: number;
+  rating: number;
+  badge?: string;
+  color: string;
+
   title: string;
   description: string;
   category: string;
   brand: string;
 
-  price: number;
   discountPercentage: number;
-  rating: number;
   stock: number;
 
   thumbnail: string;

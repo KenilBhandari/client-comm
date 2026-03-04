@@ -2,7 +2,7 @@ import React, { createContext, useState } from 'react';
 import type { Product, CartProduct } from '../types';
 import { readJson, writeJson } from '../utils/storage';
 
-const CART_KEY = 'cart';
+const CART_KEY = import.meta.env.VITE_CART_KEY;
 
 export const CartContext = createContext<any>(null);
 
@@ -53,7 +53,7 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
   // INCREASE QUANTITY
 
   const increase = (id: number) => {
-
+    
     const updatedItems = products.map((product) => {
       if (product.id === id) {
         return {
@@ -116,7 +116,7 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
   let subtotal = 0;
 
   for (let i = 0; i < products.length; i++) {
-    subtotal = subtotal + products[i].price * products[i].quantity;
+    subtotal = subtotal + Number(products[i].price) * products[i].quantity;
   }
 
   

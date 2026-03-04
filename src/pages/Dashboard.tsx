@@ -16,7 +16,7 @@ const Dashboard = () => {
         <p className="mt-3 text-sm text-slate-500">
           Track inventory, manage carts, and keep your storefront fresh.
         </p>
-        <div className="mt-6 grid gap-4 sm:grid-cols-3">
+        <div className="mt-6 grid grid-cols-2 gap-4">
           <div className="rounded-md border border-slate-200 bg-slate-50 px-4 py-4">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Cart items</p>
             <p className="mt-2 text-2xl font-semibold text-slate-900">{products.length}</p>
@@ -24,10 +24,6 @@ const Dashboard = () => {
           <div className="rounded-md border border-slate-200 bg-slate-50 px-4 py-4">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Cart value</p>
             <p className="mt-2 text-2xl font-semibold text-slate-900">₹{subtotal.toFixed(2)}</p>
-          </div>
-          <div className="rounded-md border border-slate-200 bg-slate-50 px-4 py-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Status</p>
-            <p className="mt-2 text-2xl font-semibold text-slate-900">Live</p>
           </div>
         </div>
       </section>

@@ -1,73 +1,60 @@
-# React + TypeScript + Vite
+# Client Comm
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Client Comm is a React + TypeScript storefront dashboard that lets users register, sign in, browse products, manage a cart, and update their profile. It uses a clean, dashboard-style UI with protected routes and localStorage-backed session handling.
 
-Currently, two official plugins are available:
+## Features
+- Email/password registration and login with a 5-minute session timer
+- Protected app shell with navigation and responsive layout
+- Product discovery with infinite scroll, search, and detail modal
+- Cart management with quantity controls, subtotal, and persistence
+- Profile updates for name, email, and password
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Tech Stack
+- React 19.2.4 + TypeScript
+- Vite 7
+- React Router 7.13.1
+- Tailwind CSS v4
+- Lucide React icons
 
-## React Compiler
+## Getting Started
+1. Install dependencies.
+2. Start the dev server.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Scripts
+- `npm run dev` Start the Vite dev server
+- `npm run build` Type-check and build for production
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Routes
+- `/` Redirects to `/dashboard` when authenticated, otherwise `/login`
+- `/login` Public sign-in page
+- `/register` Public registration page
+- `/dashboard` Authenticated overview with quick actions
+- `/products` Product listing with search and infinite scroll
+- `/cart` Cart review and checkout summary
+- `/profile` Account details and updates
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Data and Storage
+Products are fetched from `https://dummyjson.com/products` with infinite scrolling effect.
+
+Local storage keys used by the app:
+- `users` Registered users
+- `session` Active session (expires in 5 minutes)
+- `cart` Cart contents
+
+## Project Structure
+- `src/App.tsx` Route definitions
+- `src/main.tsx` App providers and router setup
+- `src/context/AuthContext.tsx` Auth state, session timer, and profile updates
+- `src/context/CartContext.tsx` Cart state and persistence
+- `src/context/AppContext.tsx` Product cache for infinite scroll
+- `src/pages` App pages
+- `src/components/UI` Reusable UI elements
+
+## Notes
+- This is a front-end only demo. Auth and cart data are stored in the browser.
+- Currency is displayed in INR (₹).

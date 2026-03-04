@@ -2,9 +2,9 @@ import React, { createContext, useState, useEffect, useCallback } from 'react';
 import type { Session, User } from '../types';
 import { readJson, writeJson, removeKey } from '../utils/storage';
 
-const USERS_KEY = 'users';
-const SESSION_KEY = 'session';
-const SESSION_DURATION_MS = 15 * 60 * 1000;
+const USERS_KEY = import.meta.env.VITE_USERS_KEY;
+const SESSION_KEY = import.meta.env.VITE_SESSION_KEY;
+const SESSION_DURATION_MS = Number(import.meta.env.VITE_SESSION_DURATION_MS) * 60 * 1000;
 
 export type AuthContextValue = {
   session: Session | null;

@@ -1,6 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
-import ProtectedRoute from './components/ProtectedRoute';
-import PublicRoute from './components/PublicRoute';
+import ProtectedRoute from './ProtectedRoute';
+import PublicRoute from './PublicRoute';
 import AppShell from './layouts/AppShell';
 import Cart from './pages/Cart';
 import Dashboard from './pages/Dashboard';
